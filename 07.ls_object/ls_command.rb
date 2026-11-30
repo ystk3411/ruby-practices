@@ -6,12 +6,12 @@ require_relative 'short_formatter'
 require_relative 'long_formatter'
 
 class LsCommand
-  def self.run(argv = ARGV)
-    new(argv).execute
+  def self.run
+    new.execute
   end
 
-  def initialize(argv)
-    @options = parse_options(argv)
+  def initialize
+    @options = parse_options
   end
 
   def execute
@@ -22,7 +22,7 @@ class LsCommand
 
   private
 
-  def parse_options(argv)
+  def parse_options
     options = {}
     opt = OptionParser.new
     opt.on('-a') { |_v| options[:a] = true }
