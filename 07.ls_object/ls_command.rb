@@ -16,7 +16,7 @@ class LsCommand
 
   def execute
     entries = fetch_entries
-    formatter = @options[:l] ? LongFormatter.new(entries) : ShortFormatter.new(entries)
+    formatter = format.new(entries)
     puts formatter.format
   end
 
@@ -37,5 +37,9 @@ class LsCommand
     filenames = Dir.glob('*', flags)
     filenames.reverse! if @options[:r]
     filenames.map { |name| FileEntry.new(name) }
+  end
+
+  def format
+    @options[:l] ? LongFormatter : ShortFormatter
   end
 end
