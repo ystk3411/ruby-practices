@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class LongFormatter
+  WIDTHS_KEY = %i[link_num user_name group_name file_size].freeze
+
   def initialize(entries)
     @entries = entries
   end
@@ -16,12 +18,9 @@ class LongFormatter
   private
 
   def calculate_widths
-    {
-      link_num: @entries.map { |e| e.link_num.size }.max,
-      user_name: @entries.map { |e| e.user_name.size }.max,
-      group_name: @entries.map { |e| e.group_name.size }.max,
-      file_size: @entries.map { |e| e.file_size.size }.max
-    }
+    WIDTHS_KEY.each_with_object({}) do |key, widths|
+      widths[key] = @entries.map { |e| e.public_send(key).size }.max
+    end
   end
 
   def format_line(entry, widths)
