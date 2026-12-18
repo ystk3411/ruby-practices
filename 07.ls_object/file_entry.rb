@@ -94,10 +94,7 @@ class FileEntry
   end
 
   def special_bit_char(executable, index)
-    if executable
-      index == STICKY_BIT_INDEX ? 't' : 's'
-    else
-      index == STICKY_BIT_INDEX ? 'T' : 'S'
-    end
+    char = index == STICKY_BIT_INDEX ? 't' : 's'
+    executable ? char : char.upcase
   end
 end
