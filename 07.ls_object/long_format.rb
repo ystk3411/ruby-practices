@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class LongFormatter
+class LongFormat
   WIDTHS_KEY = %i[link_num user_name group_name file_size].freeze
 
   def initialize(entries)

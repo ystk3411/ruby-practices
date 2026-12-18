@@ -2,8 +2,8 @@
 
 require 'optparse'
 require_relative 'file_entry'
-require_relative 'short_formatter'
-require_relative 'long_formatter'
+require_relative 'short_format'
+require_relative 'long_format'
 
 class LsCommand
   def self.run
@@ -40,6 +40,6 @@ class LsCommand
   end
 
   def format
-    @options[:l] ? LongFormatter : ShortFormatter
+    @options[:l] ? LongFormat : ShortFormat
   end
 end

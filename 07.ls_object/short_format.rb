@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class ShortFormatter
+class ShortFormat
   COL_NUM = 3
   SPACE_LENGTH = 5
 
